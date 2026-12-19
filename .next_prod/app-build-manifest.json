@@ -1,0 +1,359 @@
+{
+  "pages": {
+    "/_not-found/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/app/_not-found/page-9c56b3d0741020c3.js"
+    ],
+    "/layout": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/css/29b1cdcde0fa76ef.css",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/app/layout-56a955ce7be89fb8.js"
+    ],
+    "/admin/certificates/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/601-659a7d7a54f3b263.js",
+      "static/chunks/app/admin/certificates/page-463ddb7326dbad8e.js"
+    ],
+    "/admin/coupons/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/601-659a7d7a54f3b263.js",
+      "static/chunks/app/admin/coupons/page-c08e083b71812485.js"
+    ],
+    "/admin/courses/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/601-659a7d7a54f3b263.js",
+      "static/chunks/app/admin/courses/page-e4c791499def63d7.js"
+    ],
+    "/admin/users/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/601-659a7d7a54f3b263.js",
+      "static/chunks/app/admin/users/page-8ea59a15252a0553.js"
+    ],
+    "/auth/forgot-password/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/5330-1fd8eac32870dc86.js",
+      "static/chunks/app/auth/forgot-password/page-cdd9486d1e030ccf.js"
+    ],
+    "/auth/reset-password/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/5330-1fd8eac32870dc86.js",
+      "static/chunks/app/auth/reset-password/page-23dd068e2b8ad82d.js"
+    ],
+    "/auth/login/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/8930-f59416195dddf891.js",
+      "static/chunks/app/auth/login/page-9dc25681f42e967f.js"
+    ],
+    "/auth/register/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/8930-f59416195dddf891.js",
+      "static/chunks/app/auth/register/page-543e3411141c5b0d.js"
+    ],
+    "/checkout/[type]/[id]/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/5330-1fd8eac32870dc86.js",
+      "static/chunks/app/checkout/[type]/[id]/page-aa9c695d20eb189a.js"
+    ],
+    "/checkout/success/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/4335-0ceef64fce75fe13.js",
+      "static/chunks/5330-1fd8eac32870dc86.js",
+      "static/chunks/app/checkout/success/page-8281cc997677019d.js"
+    ],
+    "/instructor/courses/[id]/builder/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/8336-4ae90c15e480489e.js",
+      "static/chunks/app/instructor/courses/[id]/builder/page-cf4f27cc726c9552.js"
+    ],
+    "/admin/audit-logs/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/601-659a7d7a54f3b263.js",
+      "static/chunks/app/admin/audit-logs/page-4c196600c0acdda8.js"
+    ],
+    "/admin/orders/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/601-659a7d7a54f3b263.js",
+      "static/chunks/app/admin/orders/page-1ffa2e6ce10e21b6.js"
+    ],
+    "/admin/dashboard/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/601-659a7d7a54f3b263.js",
+      "static/chunks/app/admin/dashboard/page-a954af01f739220b.js"
+    ],
+    "/consultations/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/5330-1fd8eac32870dc86.js",
+      "static/chunks/app/consultations/page-e34a135584789bee.js"
+    ],
+    "/instructor/courses/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/8336-4ae90c15e480489e.js",
+      "static/chunks/app/instructor/courses/page-ff9b16097fb5c90e.js"
+    ],
+    "/instructor/dashboard/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/8336-4ae90c15e480489e.js",
+      "static/chunks/app/instructor/dashboard/page-b68b1e3a8ab73600.js"
+    ],
+    "/memberships/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/5330-1fd8eac32870dc86.js",
+      "static/chunks/app/memberships/page-f4ae5a1b8019af5f.js"
+    ],
+    "/workshops/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/5330-1fd8eac32870dc86.js",
+      "static/chunks/app/workshops/page-e8f4fac68b4b296e.js"
+    ],
+    "/verify-certificate/[id]/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/5330-1fd8eac32870dc86.js",
+      "static/chunks/app/verify-certificate/[id]/page-b1e5a6d8032056d9.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/5330-1fd8eac32870dc86.js",
+      "static/chunks/app/page-575e022cfcb389c1.js"
+    ],
+    "/app/challenges/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/app/app/challenges/page-e894546aadd4f2d3.js"
+    ],
+    "/app/layout": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/app/app/layout-9cf560edbacedb68.js"
+    ],
+    "/app/community/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/app/app/community/page-abdc1cd3e48a43ad.js"
+    ],
+    "/app/learning/[slug]/quiz/[quizId]/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/4335-0ceef64fce75fe13.js",
+      "static/chunks/app/app/learning/[slug]/quiz/[quizId]/page-ccb885abe331e72a.js"
+    ],
+    "/app/notifications/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/app/app/notifications/page-9499ae424d6a42a4.js"
+    ],
+    "/app/leaderboard/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/app/app/leaderboard/page-3479e6cc875e8815.js"
+    ],
+    "/app/certificates/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/app/app/certificates/page-f0a5175789f4b803.js"
+    ],
+    "/app/settings/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/app/app/settings/page-d5816ab6331f5b0e.js"
+    ],
+    "/app/learning/[slug]/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/app/app/learning/[slug]/page-7fc1c3f2d96197de.js"
+    ],
+    "/app/learning/my-courses/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/app/app/learning/my-courses/page-073b229bbcb4c78d.js"
+    ],
+    "/courses/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/5330-1fd8eac32870dc86.js",
+      "static/chunks/app/courses/page-4b8d5fb36775f01b.js"
+    ],
+    "/courses/layout": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/app/courses/layout-5d235538370cf1c1.js"
+    ],
+    "/app/dashboard/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/app/app/dashboard/page-81d238c0cf8c954a.js"
+    ],
+    "/courses/[slug]/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/8590-ce80a187b156535f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/5330-1fd8eac32870dc86.js",
+      "static/chunks/app/courses/[slug]/page-f4b9dc39672d2fa0.js"
+    ],
+    "/app/live-sessions/page": [
+      "static/chunks/webpack-0d7b9d3c3659d799.js",
+      "static/chunks/fd9d1056-260c967ad6fd50d5.js",
+      "static/chunks/2117-8fc9b4e25de0f15b.js",
+      "static/chunks/main-app-67362a42e4b3c52f.js",
+      "static/chunks/2972-d914fb19f733eb0a.js",
+      "static/chunks/app/app/live-sessions/page-dbc2f75bfa4566a7.js"
+    ]
+  }
+}

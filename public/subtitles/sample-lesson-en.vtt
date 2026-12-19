@@ -1,0 +1,16 @@
+WEBVTT - NextGen Testing Academy Video Lesson Subtitles
+
+00:00:00.000 --> 00:00:05.000
+Welcome to NextGen Testing Academy. In this lesson, we will cover the core architecture of test automation.
+
+00:00:05.500 --> 00:00:12.000
+We'll examine modern Java configurations, dependency setups, and enterprise framework patterns.
+
+00:00:12.500 --> 00:00:20.000
+Let's begin by configuring our environment with JDK 21 LTS and the latest Selenium 4 dependencies.
+
+00:00:20.500 --> 00:00:30.000
+Notice how the W3C WebDriver standard enables direct, native communication with modern browser drivers.
+
+00:00:30.500 --> 00:00:45.000
+In parallel test execution, always remember to isolate your WebDriver instances using ThreadLocal to ensure thread safety.

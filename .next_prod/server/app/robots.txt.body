@@ -1,0 +1,16 @@
+User-Agent: *
+Allow: /
+Allow: /courses
+Allow: /courses/*
+Allow: /workshops
+Allow: /memberships
+Allow: /consultations
+Allow: /verify-certificate/*
+Disallow: /app/*
+Disallow: /admin/*
+Disallow: /instructor/*
+Disallow: /api/*
+Disallow: /checkout/*
+Disallow: /auth/*
+
+Sitemap: https://nextgentestingacademy.com/sitemap.xml
