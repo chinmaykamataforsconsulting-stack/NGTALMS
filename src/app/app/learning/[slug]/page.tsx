@@ -52,13 +52,14 @@ export default async function ClassroomPlayerPage({ params }: ClassroomPageProps
     },
   });
 
-  // 3. Query Enrollment & Lesson Progress Records & Existing Certificate
+  // 3. Query Enrollment & Lesson Progress Records, Existing Certificate & Notes Count
   let enrollment = null;
   let existingCertificate = null;
+  let initialNotesCount = 0;
   const progressMap: Record<string, { isCompleted: boolean; playbackPositionSec: number }> = {};
 
   if (currentUser && course) {
-    const [enrollmentRecord, certRecord] = await Promise.all([
+    const [enrollmentRecord, certRecord, notesCount] = await Promise.all([
       prisma.enrollment.findUnique({
         where: {
           userId_courseId: {
@@ -80,10 +81,17 @@ export default async function ClassroomPlayerPage({ params }: ClassroomPageProps
           certificateNumber: true,
         },
       }),
+      prisma.lessonNote.count({
+        where: {
+          userId: currentUser.id,
+          courseId: course.id,
+        },
+      }),
     ]);
 
     enrollment = enrollmentRecord;
     existingCertificate = certRecord;
+    initialNotesCount = notesCount;
 
     if (enrollment?.lessonProgress) {
       for (const p of enrollment.lessonProgress) {
@@ -104,7 +112,9 @@ export default async function ClassroomPlayerPage({ params }: ClassroomPageProps
           const prog = progressMap[les.id];
           flattenedLessons.push({
             id: les.id,
+            moduleId: mod.id,
             moduleTitle: mod.title,
+            chapterTitle: chap.title,
             title: les.title,
             duration: les.videoDurationSeconds ? `${Math.round(les.videoDurationSeconds / 60)} min` : "12 min",
             durationSeconds: les.videoDurationSeconds || 720,
@@ -220,6 +230,7 @@ export default async function ClassroomPlayerPage({ params }: ClassroomPageProps
       lessons={finalLessons}
       initialLessonIndex={initialIndex}
       initialCertificate={existingCertificate ? { id: existingCertificate.id, certificateNumber: existingCertificate.certificateNumber } : null}
+      initialNotesCount={initialNotesCount}
       user={currentUser}
     />
   );

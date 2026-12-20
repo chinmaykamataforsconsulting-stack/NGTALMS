@@ -42,6 +42,7 @@ import { Tabs } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { Avatar } from "@/components/ui/avatar";
 import { useToast } from "@/components/ui/toast";
+import { CourseNotesPanel } from "@/components/domain/course-notes-panel";
 
 export interface LessonResourceItem {
   id: string;
@@ -53,7 +54,9 @@ export interface LessonResourceItem {
 
 export interface LessonItem {
   id: string;
+  moduleId?: string;
   moduleTitle: string;
+  chapterTitle?: string;
   title: string;
   duration: string;
   durationSeconds?: number;
@@ -77,6 +80,7 @@ export interface ClassroomPlayerClientProps {
   lessons: LessonItem[];
   initialLessonIndex: number;
   initialCertificate?: { id?: string; certificateNumber: string } | null;
+  initialNotesCount?: number;
   user: {
     fullName: string;
     avatarUrl?: string | null;
@@ -126,13 +130,12 @@ export function ClassroomPlayerClient({
   lessons: initialLessons,
   initialLessonIndex,
   initialCertificate,
+  initialNotesCount = 0,
   user,
 }: ClassroomPlayerClientProps) {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState("overview");
-  const [personalNotes, setPersonalNotes] = useState(
-    "Key Takeaway: ThreadLocal<WebDriver> isolates instances per test thread to avoid race conditions in parallel execution."
-  );
+  const [notesCount, setNotesCount] = useState(initialNotesCount);
 
   const [lessons, setLessons] = useState<LessonItem[]>(initialLessons);
   const [activeLessonIndex, setActiveLessonIndex] = useState(initialLessonIndex);
@@ -179,6 +182,7 @@ export function ClassroomPlayerClient({
   const hasRestoredPositionRef = useRef(false);
   const lastSavedPositionRef = useRef(0);
   const lastSaveCallTimeRef = useRef(0);
+  const pendingSeekRef = useRef<{ lessonId: string; timestamp: number } | null>(null);
 
   const currentLesson = lessons[activeLessonIndex] || lessons[0];
 
@@ -379,7 +383,42 @@ export function ClassroomPlayerClient({
       video.textTracks[0].mode = subtitlesEnabled ? "showing" : "disabled";
     }
 
-    // Restore saved playback position safely only once after metadata is valid
+    // Priority 1: Pending seek requested by clicking a saved note timestamp
+    const pendingSeek = pendingSeekRef.current;
+    if (pendingSeek && pendingSeek.lessonId === currentLesson.id) {
+      pendingSeekRef.current = null;
+      hasRestoredPositionRef.current = true;
+      const canSeek = Number.isFinite(video.duration) && video.duration > 0 && video.seekable.length > 0;
+      if (!canSeek) {
+        toast({
+          type: "info",
+          title: "Seeking Not Supported",
+          message: "This video source does not support seeking to a specific timestamp.",
+        });
+        return;
+      }
+      const targetTime = Math.max(0, Math.min(pendingSeek.timestamp, video.duration));
+      try {
+        video.currentTime = targetTime;
+        setCurrentTime(targetTime);
+        video.play().catch(() => {});
+        videoContainerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        toast({
+          type: "info",
+          title: `Jumped to ${formatTime(targetTime)}`,
+          message: `Resuming playback in ${currentLesson.title}`,
+        });
+      } catch {
+        toast({
+          type: "error",
+          title: "Seek Failed",
+          message: "Unable to seek to the requested timestamp for this video source.",
+        });
+      }
+      return;
+    }
+
+    // Priority 2: Restore saved playback position safely only once after metadata is valid
     if (!hasRestoredPositionRef.current) {
       const savedPos = currentLesson.savedPlaybackPosition || 0;
       if (savedPos > 0 && Number.isFinite(savedPos) && savedPos < video.duration) {
@@ -614,6 +653,104 @@ export function ClassroomPlayerClient({
     setQuizResult(null);
     setQuizTimeLeft((quizData?.timeLimitMinutes || 10) * 60);
   };
+
+  // Capture live playback timestamp from HTML5 video player (returns null if unavailable)
+  const getCurrentTimestamp = useCallback((): number | null => {
+    const video = videoRef.current;
+    if (!video || currentLesson.lessonType !== "VIDEO" || !currentLesson.videoUrl) {
+      return null;
+    }
+    if (video.readyState < 1 || !Number.isFinite(video.currentTime)) {
+      return null;
+    }
+    return Math.max(0, Math.floor(video.currentTime));
+  }, [currentLesson.lessonType, currentLesson.videoUrl]);
+
+  // Jump to saved note timestamp (switches lecture if needed and seeks video cleanly)
+  const handleJumpToTimestamp = useCallback(
+    (lessonId: string, timestampSeconds: number) => {
+      const targetIndex = lessons.findIndex((l) => l.id === lessonId);
+      if (targetIndex === -1) {
+        toast({
+          type: "error",
+          title: "Lecture Not Found",
+          message: "The associated lecture could not be found in this course.",
+        });
+        return;
+      }
+
+      const targetLesson = lessons[targetIndex];
+      const isSameLesson = targetIndex === activeLessonIndex;
+
+      if (targetLesson.lessonType !== "VIDEO" || !targetLesson.videoUrl) {
+        if (!isSameLesson) {
+          setActiveLessonIndex(targetIndex);
+        }
+        toast({
+          type: "info",
+          title: "Seeking Not Supported",
+          message: "This lesson does not have a seekable video source.",
+        });
+        return;
+      }
+
+      if (isSameLesson) {
+        const video = videoRef.current;
+        if (!video) {
+          pendingSeekRef.current = { lessonId, timestamp: timestampSeconds };
+          return;
+        }
+        if (video.readyState < 1 || !Number.isFinite(video.duration) || video.duration <= 0) {
+          if (videoState === "ERROR") {
+            toast({
+              type: "error",
+              title: "Seeking Unavailable",
+              message: "The video source failed to load and cannot seek right now.",
+            });
+            return;
+          }
+          pendingSeekRef.current = { lessonId, timestamp: timestampSeconds };
+          return;
+        }
+        if (video.seekable.length === 0) {
+          toast({
+            type: "info",
+            title: "Seeking Not Supported",
+            message: "This video source does not support seeking to a specific timestamp.",
+          });
+          return;
+        }
+
+        const safeTarget = Math.max(0, Math.min(timestampSeconds, video.duration));
+        try {
+          video.currentTime = safeTarget;
+          setCurrentTime(safeTarget);
+          video.play().catch(() => {});
+          videoContainerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+          toast({
+            type: "info",
+            title: `Jumped to ${formatTime(safeTarget)}`,
+            message: `Resuming playback in ${targetLesson.title}`,
+          });
+        } catch {
+          toast({
+            type: "error",
+            title: "Seek Failed",
+            message: "Unable to seek to the saved timestamp for this video source.",
+          });
+        }
+        return;
+      }
+
+      // Switching to a different lecture: save current progress & queue seek after loadedmetadata
+      if (videoRef.current && currentLesson.lessonType === "VIDEO") {
+        saveProgressToBackend(videoRef.current.currentTime, videoRef.current.duration, false);
+      }
+      pendingSeekRef.current = { lessonId, timestamp: timestampSeconds };
+      setActiveLessonIndex(targetIndex);
+    },
+    [lessons, activeLessonIndex, currentLesson.lessonType, saveProgressToBackend, toast, videoState]
+  );
 
   return (
     <div className="min-h-screen bg-slate-950 text-white flex flex-col selection:bg-brand-500 selection:text-white">
@@ -1210,7 +1347,7 @@ export function ClassroomPlayerClient({
                   icon: <Download className="w-4 h-4" />,
                 },
                 { id: "qa", label: "Q&A Discussions", count: 3, icon: <MessageSquare className="w-4 h-4" /> },
-                { id: "notes", label: "My Notes", icon: <Bookmark className="w-4 h-4" /> },
+                { id: "notes", label: "My Notes", count: notesCount > 0 ? notesCount : undefined, icon: <Bookmark className="w-4 h-4" /> },
               ]}
               className="border-slate-800 text-slate-400"
             />
@@ -1287,24 +1424,26 @@ export function ClassroomPlayerClient({
               </div>
             )}
 
-            {/* Tab 4: Notes */}
+            {/* Tab 4: Udemy-Style Chapter-Wise Notes Management & PDF Export */}
             {activeTab === "notes" && (
-              <div className="space-y-3">
-                <textarea
-                  rows={6}
-                  value={personalNotes}
-                  onChange={(e) => setPersonalNotes(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-xl p-4 text-xs font-mono text-slate-200 focus:outline-none focus:border-brand-500"
-                  placeholder="Type personal notes here..."
-                />
-                <Button
-                  onClick={() => toast({ type: "success", title: "Saved!", message: "Notes saved to your account" })}
-                  variant="primary"
-                  size="sm"
-                >
-                  Save Notes
-                </Button>
-              </div>
+              <CourseNotesPanel
+                courseId={courseId}
+                courseSlug={courseSlug}
+                courseTitle={courseTitle}
+                lessons={lessons}
+                currentLesson={currentLesson}
+                currentLessonIndex={activeLessonIndex}
+                getCurrentTimestamp={getCurrentTimestamp}
+                livePlaybackTime={currentTime}
+                isVideoTimestampAvailable={
+                  currentLesson.lessonType === "VIDEO" &&
+                  Boolean(currentLesson.videoUrl) &&
+                  videoState !== "ERROR" &&
+                  duration > 0
+                }
+                onJumpToTimestamp={handleJumpToTimestamp}
+                onTotalCountChange={setNotesCount}
+              />
             )}
           </div>
         </div>

@@ -50,6 +50,7 @@ model User {
   instructedLiveSessions LiveSession[]
   affiliateProfile      Affiliate?
   auditEvents           AuditEvent[]
+  lessonNotes           LessonNote[]
 }
 
 // 2. Curriculum & Academics
@@ -94,6 +95,7 @@ model Course {
   enrollments  Enrollment[]
   certificates Certificate[]
   liveSessions LiveSession[]
+  lessonNotes  LessonNote[]
 }
 
 model CourseInstructor {
@@ -121,8 +123,9 @@ model Module {
   createdAt             DateTime @default(now())
   updatedAt             DateTime @updatedAt
 
-  course   Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  chapters Chapter[]
+  course      Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  chapters    Chapter[]
+  lessonNotes LessonNote[]
 }
 
 model Chapter {
@@ -155,6 +158,7 @@ model Lesson {
   quiz              Quiz?
   assignment        Assignment?
   progressRecords   LessonProgress[]
+  lessonNotes       LessonNote[]
 }
 
 model LearningResource {
@@ -202,6 +206,27 @@ model LessonProgress {
   lesson     Lesson     @relation(fields: [lessonId], references: [id], onDelete: Cascade)
 
   @@unique([enrollmentId, lessonId])
+}
+
+model LessonNote {
+  id             String   @id @default(uuid())
+  userId         String
+  courseId       String
+  moduleId       String
+  lessonId       String
+  content        String
+  videoTimestamp Int?     // Playback position in seconds; null when unavailable
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  module Module @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([userId, courseId])
+  @@index([lessonId])
+  @@index([moduleId])
 }
 
 // 4. Assessments & Grading
